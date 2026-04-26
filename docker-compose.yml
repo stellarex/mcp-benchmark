@@ -1,0 +1,54 @@
+services:
+
+  # ── MongoDB ──────────────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    container_name: ht_benchmark_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: heat_transfer_benchmark
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  # ── One-shot seeder ───────────────────────────────────────────────────────
+  # Runs once on `docker compose up`, inserts / updates questions.json,
+  # then exits.  Re-running is idempotent (upsert by id).
+  seeder:
+    build:
+      context: .          # project root so Dockerfile can COPY data/ and server/
+      dockerfile: server/Dockerfile
+    container_name: ht_benchmark_seeder
+    command: ["node", "src/seed.js"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/heat_transfer_benchmark
+    depends_on:
+      mongo:
+        condition: service_healthy
+    restart: on-failure
+
+  # ── MCP server ────────────────────────────────────────────────────────────
+  mcp:
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    container_name: ht_benchmark_mcp
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      MONGO_URI: mongodb://mongo:27017/heat_transfer_benchmark
+    depends_on:
+      mongo:
+        condition: service_healthy
+      seeder:
+        condition: service_completed_successfully
+
+volumes:
+  mongo_data:

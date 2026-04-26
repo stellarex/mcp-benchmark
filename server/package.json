@@ -1,0 +1,19 @@
+{
+  "name": "heat-transfer-benchmark-mcp",
+  "version": "1.0.0",
+  "description": "MCP server exposing a heat-transfer benchmark for LLM self-testing",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "mongoose": "^8.4.1",
+    "zod": "^3.23.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

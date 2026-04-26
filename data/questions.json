@@ -1,0 +1,884 @@
+[
+  {
+    "id": 1,
+    "example": "Example 1.1(b)",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 268,
+    "topic": "Heat Conduction – Fourier's Law",
+    "question": "A block of 304 stainless steel (k = 14.4 W/m·K) is insulated on the front and back surfaces. The temperature varies linearly: ΔT/Δx = −5 °C / 0.05 m and ΔT/Δy = 10 °C / 0.1 m. The resulting heat fluxes are q̂_x = 1440 W/m² and q̂_y = −1440 W/m². What is the magnitude of the resultant heat flux vector in W/m²?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 2036.5,
+      "unit": "W/m²",
+      "tolerance": 0.02,
+      "explanation": "|q̂| = sqrt(1440² + 1440²) = sqrt(2 × 1440²) ≈ 2036.5 W/m²"
+    },
+    "difficulty": "easy",
+    "tags": ["conduction", "Fourier's law", "heat flux", "vector", "stainless steel"]
+  },
+  {
+    "id": 2,
+    "example": "Example 1.6(a)",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 706,
+    "topic": "Heat Conduction – Cylindrical Resistance",
+    "question": "A 5-cm schedule 40 steel pipe (k_steel = 43 W/m·K) has inner radius R₁ = 2.625 cm and outer radius R₂ = 3.015 cm. It is covered with 2 cm of calcium silicate insulation (k_ins = 0.06 W/m·K), giving outer insulation radius R₃ = 5.015 cm. The inner pipe surface is at 150 °C and the outer insulation surface is at 25 °C. Calculate the rate of heat loss per unit length of pipe in W/m.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 92.6,
+      "unit": "W/m",
+      "tolerance": 0.03,
+      "explanation": "R_th = ln(R₂/R₁)/(2πk_steel) + ln(R₃/R₂)/(2πk_ins) = 0.000513 + 1.349723 = 1.350236 K/W per metre; q = 125 / 1.350236 ≈ 92.6 W/m"
+    },
+    "difficulty": "easy",
+    "tags": ["conduction", "cylindrical", "thermal resistance", "insulation", "pipe"]
+  },
+  {
+    "id": 3,
+    "example": "Example 1.6(b)",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 706,
+    "topic": "Heat Conduction – Cylindrical Resistance",
+    "question": "Using the same insulated pipe as in Example 1.6(a) (heat loss rate ≈ 92.6 W/m, pipe-wall thermal resistance R_pipe = 0.000513 K/W per metre, inner surface at 150 °C), what is the temperature in °C of the outer pipe surface (at the pipe–insulation interface)?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 149.95,
+      "unit": "°C",
+      "tolerance": 0.01,
+      "explanation": "q = (T_inner − T_outer_pipe) / R_pipe → T_outer_pipe = 150 − 92.6 × 0.000513 ≈ 149.95 °C. The pipe-wall resistance is negligible."
+    },
+    "difficulty": "easy",
+    "tags": ["conduction", "cylindrical", "thermal resistance", "pipe", "interface temperature"]
+  },
+  {
+    "id": 4,
+    "example": "Example 1.7",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 765,
+    "topic": "Heat Conduction – R-value",
+    "question": "A triple-pane window consists of three glass panes (each 0.08 in. thick, k_glass = 0.45 Btu/h·ft·°F) and two air gaps (each 0.25 in. thick, k_air = 0.015 Btu/h·ft·°F). Calculate the total R-value of the window (h·ft²·°F/Btu).",
+    "answerType": "numerical",
+    "answer": {
+      "value": 2.82,
+      "unit": "h·ft²·°F/Btu",
+      "tolerance": 0.04,
+      "explanation": "R_glass = (0.08/12)/0.45 ≈ 0.0148; R_air = (0.25/12)/0.015 ≈ 1.3889; Total R = 3×0.0148 + 2×1.3889 ≈ 2.82"
+    },
+    "difficulty": "easy",
+    "tags": ["conduction", "R-value", "flat wall", "insulation", "window"]
+  },
+  {
+    "id": 5,
+    "example": "Example 1.8",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 916,
+    "topic": "Heat Conduction – Shape Factor",
+    "question": "An underground pipeline has an outside diameter of 1 ft and its centreline is 2 ft below the earth's surface. The pipe wall is at 200 °F and the earth's surface is at −50 °F. Assume k_earth = 0.5 Btu/h·ft·°F and the shape factor for a buried horizontal cylinder is S = 2πL / cosh⁻¹(2z/D). What is the rate of heat loss per foot of pipe in Btu/h·ft?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 380,
+      "unit": "Btu/h·ft",
+      "tolerance": 0.03,
+      "explanation": "S = 2π / cosh⁻¹(4) ≈ 3.045 ft; q = k·S·ΔT = 0.5 × 3.045 × 250 ≈ 380 Btu/h·ft"
+    },
+    "difficulty": "medium",
+    "tags": ["conduction", "shape factor", "buried pipe", "earth"]
+  },
+  {
+    "id": 6,
+    "example": "Example 1.9",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 942,
+    "topic": "Heat Conduction – Shape Factor with Insulation",
+    "question": "The pipeline of Example 1.8 (1-ft OD, centreline 2 ft underground, pipe wall at 200 °F, earth surface at −50 °F, k_earth = 0.5 Btu/h·ft·°F) is now covered with 1 in. of magnesia insulation (k_ins = 0.0404 Btu/h·ft·°F). After accounting for both the earth resistance (shape factor for D = 14 in. insulated pipe: S ≈ 3.301 ft, R_earth ≈ 0.606 h·°F/Btu) and the cylindrical insulation resistance (R_ins ≈ 0.607 h·°F/Btu), what is the rate of heat loss per foot of pipe in Btu/h·ft?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 206,
+      "unit": "Btu/h·ft",
+      "tolerance": 0.03,
+      "explanation": "R_total = R_earth + R_ins = 0.6058 + 0.6073 = 1.2131 h·°F/Btu; q = 250 / 1.2131 ≈ 206 Btu/h·ft"
+    },
+    "difficulty": "medium",
+    "tags": ["conduction", "shape factor", "insulation", "buried pipe", "series resistance"]
+  },
+  {
+    "id": 7,
+    "example": "Example 2.1",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1635,
+    "topic": "Combined Convection and Conduction",
+    "question": "A 5-cm schedule 40 steel pipe (inner diameter 5.25 cm, outer diameter 6.03 cm, k_steel = 43 W/m·K) carries fluid at 150 °C with a convective heat transfer coefficient h = 700 W/m²·K on the inside. The pipe is covered with 2 cm of calcium silicate insulation (k_ins = 0.06 W/m·K, outer radius = 5.015 cm) whose exterior surface is at 25 °C. Calculate the rate of heat loss per unit length of pipe in W/m.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 92.0,
+      "unit": "W/m",
+      "tolerance": 0.03,
+      "explanation": "R_conv = 1/(h·π·D_i·L) = 1/(700×π×0.0525×1) ≈ 0.008661 K/W; R_pipe = 0.000513 K/W; R_ins = 1.349723 K/W; R_total ≈ 1.3589 K/W; q = 125 / 1.3589 ≈ 92.0 W/m"
+    },
+    "difficulty": "medium",
+    "tags": ["convection", "conduction", "series resistance", "pipe", "insulation"]
+  },
+  {
+    "id": 8,
+    "example": "Example 2.2",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1684,
+    "topic": "Transient Heat Transfer – Lumped Capacitance",
+    "question": "A batch chemical reactor (volume = 0.8 m³, surface area = 4.7 m², fluid density = 840 kg/m³, heat capacity = 2200 J/kg·K) is cooled from 400 K to 320 K by ambient air at 300 K with h = 75 W/m²·K. Using the lumped-capacitance model, T(t) = T∞ + (T₀ − T∞)·exp(−hA_s·t / ρvc), determine the required cooling time in seconds.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 6750,
+      "unit": "s",
+      "tolerance": 0.03,
+      "explanation": "Solve 320 = 300 + 100·exp(−75×4.7·t / (840×0.8×2200)); exponent argument = −75×4.7 / (840×0.8×2200) = −3.186×10⁻⁴ s⁻¹; t = ln(5) / 3.186×10⁻⁴ ≈ 6750 s"
+    },
+    "difficulty": "medium",
+    "tags": ["transient", "lumped capacitance", "convection", "cooling", "reactor"]
+  },
+  {
+    "id": 9,
+    "example": "Example 2.3 (efficiency)",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1895,
+    "topic": "Extended Surfaces – Rectangular Fin Efficiency",
+    "question": "A rectangular Duralumin fin (k = 94.76 Btu/h·ft·°F) is 2 in. long and 0.1 in. thick. The surrounding fluid has h = 75 Btu/h·ft²·°F. The corrected fin length is L_c = (2 + 0.05)/12 = 0.17083 ft. Using η_f = tanh(mL_c)/(mL_c) with m = sqrt(2h / kτ), calculate the fin efficiency.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 0.417,
+      "unit": "dimensionless",
+      "tolerance": 0.03,
+      "explanation": "m² = 2×75 / (94.76×(0.1/12)) = 189.95; m = 13.78 ft⁻¹; mL_c = 13.78×0.17083 = 2.354; η_f = tanh(2.354)/2.354 ≈ 0.417"
+    },
+    "difficulty": "medium",
+    "tags": ["fins", "rectangular fin", "fin efficiency", "extended surface", "Duralumin"]
+  },
+  {
+    "id": 10,
+    "example": "Example 2.3 (heat transfer)",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1895,
+    "topic": "Extended Surfaces – Rectangular Fin Heat Transfer",
+    "question": "A rectangular Duralumin fin (k = 94.76 Btu/h·ft·°F) is 2 in. long, 0.1 in. thick, and 40 in. wide, with L_c = 0.17083 ft and fin efficiency η_f = 0.417. The fin base is at 150 °F and the surrounding fluid is at 100 °F with h = 75 Btu/h·ft²·°F. The perimeter P = 2(40 + 0.1)/12 = 6.6833 ft. Calculate the rate of heat transfer from the fin in Btu/h using q_fin = η_f · h · P · L_c · |T_s − T∞|.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 1785,
+      "unit": "Btu/h",
+      "tolerance": 0.03,
+      "explanation": "q_fin = 0.417 × 75 × 6.6833 × 0.17083 × 50 ≈ 1785 Btu/h"
+    },
+    "difficulty": "medium",
+    "tags": ["fins", "rectangular fin", "heat transfer", "extended surface", "Duralumin"]
+  },
+  {
+    "id": 11,
+    "example": "Example 2.4(a) – efficiency",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1925,
+    "topic": "Extended Surfaces – Annular Fin Efficiency",
+    "question": "A 0.1-in. thick annular Duralumin fin (k = 94.76 Btu/h·ft·°F) has external diameter 3 in. and is attached to a tube with OD = 2 in. (r₁ = 1 in., r₂c = 1.55 in.). With h = 75 Btu/h·ft²·°F, m = 13.782 ft⁻¹, and the corrected width ψ = 0.05286 ft (so mψ = 0.7285), calculate the fin efficiency η_f = tanh(mψ)/(mψ).",
+    "answerType": "numerical",
+    "answer": {
+      "value": 0.854,
+      "unit": "dimensionless",
+      "tolerance": 0.02,
+      "explanation": "η_f = tanh(0.7285)/0.7285 = 0.6218/0.7285 ≈ 0.854"
+    },
+    "difficulty": "medium",
+    "tags": ["fins", "annular fin", "fin efficiency", "extended surface", "Duralumin"]
+  },
+  {
+    "id": 12,
+    "example": "Example 2.4(a) – heat transfer",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1925,
+    "topic": "Extended Surfaces – Annular Fin Heat Transfer",
+    "question": "For the annular Duralumin fin of Example 2.4(a) (r₁ = 1 in. = 1/12 ft, r₂c = 1.55 in. = 0.12917 ft, η_f = 0.854, h = 75 Btu/h·ft²·°F, base temperature 150 °F, fluid at 100 °F), calculate the rate of heat transfer from the fin in Btu/h using q_fin = 2·η_f·h·π·(r₂c² − r₁²)·|T_s − T∞|.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 196,
+      "unit": "Btu/h",
+      "tolerance": 0.03,
+      "explanation": "q_fin = 2×0.854×75×π×[(1.55/12)² − (1.0/12)²]×50 ≈ 196 Btu/h"
+    },
+    "difficulty": "medium",
+    "tags": ["fins", "annular fin", "heat transfer", "extended surface", "Duralumin"]
+  },
+  {
+    "id": 13,
+    "example": "Example 2.4(b)",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1925,
+    "topic": "Extended Surfaces – Weighted Fin Efficiency",
+    "question": "A finned surface consists of 75% fin area (fin efficiency η_f = 0.854) and 25% prime (unfinned) surface. Calculate the weighted efficiency η_w = (A_prime/A_tot) + η_f·(A_fins/A_tot).",
+    "answerType": "numerical",
+    "answer": {
+      "value": 0.89,
+      "unit": "dimensionless",
+      "tolerance": 0.02,
+      "explanation": "η_w = 0.25 + 0.854×0.75 = 0.25 + 0.6405 = 0.8905 ≈ 0.89"
+    },
+    "difficulty": "easy",
+    "tags": ["fins", "weighted efficiency", "extended surface", "prime surface"]
+  },
+  {
+    "id": 14,
+    "example": "Example 2.8",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 2315,
+    "topic": "Forced Internal Convection – Duct Flow",
+    "question": "Carbon dioxide at 300 K and 1 atm flows through a 10 cm × 10 cm square duct at 250 kg/h. The duct walls are at 450 K. Physical properties: μ = 17.21×10⁻⁶ Pa·s, k = 0.02 W/m·K, Pr = 0.755. The heat transfer coefficient h ≈ 23.1 W/m²·K. The CO₂ is heated from 300 K to 400 K (q = 6250 W). Using q = h·P·L·ΔT_lm (perimeter P = 0.4 m, ΔT_lm ≈ 91.0 K), determine the duct length L in metres needed.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 7.4,
+      "unit": "m",
+      "tolerance": 0.05,
+      "explanation": "6250 = 23.1×0.4×L×91.02 → L = 6250 / (23.1×0.4×91.02) ≈ 7.4 m"
+    },
+    "difficulty": "medium",
+    "tags": ["convection", "forced internal flow", "duct", "CO2", "log-mean temperature difference"]
+  },
+  {
+    "id": 15,
+    "example": "Example 2.9",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 2424,
+    "topic": "Forced External Convection – Flow over Cylinder",
+    "question": "Air at 20 °C (film temperature 80 °C: ν = 21.5×10⁻⁶ m²/s, k = 0.0293 W/m·K, Pr = 0.71) flows at 10 m/s perpendicularly across a 6 cm OD pipe whose surface is at 140 °C. Using the Churchill–Bernstein correlation Nu = 96.38 and h ≈ 47 W/m²·K, calculate the rate of heat transfer per metre of pipe length in W/m.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 1065,
+      "unit": "W/m",
+      "tolerance": 0.05,
+      "explanation": "q = h·π·D·L·ΔT = 47×π×0.06×1.0×(140−20) ≈ 1065 W/m (often rounded to ~1100 W/m)"
+    },
+    "difficulty": "medium",
+    "tags": ["convection", "external flow", "cylinder", "Churchill-Bernstein", "air"]
+  },
+  {
+    "id": 16,
+    "example": "Example 2.10",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 2459,
+    "topic": "Forced External Convection – Flow over Square Duct",
+    "question": "Ambient air at 20 °C flows at 10 m/s across a 4 ft × 4 ft square duct (side D = 1.22 m) whose surface is at 140 °C. Using air properties at film temperature 80 °C (ν = 21.5×10⁻⁶ m²/s, k = 0.0293 W/m·K, Pr = 0.71) and Nu = 0.102·Re^0.675·Pr^(1/3) with Re = 5.674×10⁵ giving h ≈ 16.7 W/m²·K, estimate the heat loss per metre of duct length in W/m. (Surface area per metre = 4 sides × 1.22 m = 4.88 m².)",
+    "answerType": "numerical",
+    "answer": {
+      "value": 9800,
+      "unit": "W/m",
+      "tolerance": 0.05,
+      "explanation": "q = h·A·ΔT = 16.7×4.88×(140−20) = 16.7×4.88×120 ≈ 9800 W/m"
+    },
+    "difficulty": "medium",
+    "tags": ["convection", "external flow", "square duct", "air", "forced convection"]
+  },
+  {
+    "id": 17,
+    "example": "Example 3.5",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 4133,
+    "topic": "Shell-and-Tube Heat Exchanger – Thermal Rating",
+    "question": "A shell-and-tube exchanger (156 tubes, 1-in. OD, 14 BWG, 16 ft long, 21.25-in. ID shell, 1-pass shell, 6-pass tube, square pitch 1.25 in., 5-in. baffle spacing) is evaluated for cooling 30,000 lb/h of kerosene from 400 °F to 250 °F using 75,000 lb/h of gas oil at 110 °F. The required overall coefficient U_req = 25.3 Btu/h·ft²·°F. The calculated dirty overall coefficient U_D ≈ 32 Btu/h·ft²·°F. Is the exchanger thermally suitable for this service?",
+    "answerType": "boolean",
+    "answer": {
+      "value": true,
+      "unit": null,
+      "tolerance": null,
+      "explanation": "U_D ≈ 32 Btu/h·ft²·°F > U_req = 25.3 Btu/h·ft²·°F, so the exchanger is thermally suitable. In fact, a smaller exchanger would be adequate."
+    },
+    "difficulty": "hard",
+    "tags": ["shell-and-tube", "heat exchanger", "thermal rating", "kerosene", "gas oil", "fouling"]
+  },
+  {
+    "id": 18,
+    "example": "Example 3.6 (kerosene)",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 4254,
+    "topic": "Shell-and-Tube Heat Exchanger – Outlet Temperature",
+    "question": "When the exchanger of Example 3.5 is first placed in service, U_C = 41.1 Btu/h·ft²·°F and A = 653 ft². For a 1-2 shell-and-tube exchanger with C_ker = 18,000 Btu/h·°F (C_min), C_oil = 37,500 Btu/h·°F (C_max), r = 0.48, NTU = 1.491, β = 1.1092, and effectiveness ε = 0.6423, what is the outlet temperature of the kerosene stream in °F? (Kerosene enters at 400 °F; gas oil enters at 110 °F.)",
+    "answerType": "numerical",
+    "answer": {
+      "value": 214,
+      "unit": "°F",
+      "tolerance": 0.02,
+      "explanation": "q = ε·C_min·ΔT_max = 0.6423×18,000×290 = 3.35×10⁶ Btu/h; ΔT_ker = 3.35×10⁶/18,000 = 186 °F; T_ker,out = 400−186 = 214 °F"
+    },
+    "difficulty": "hard",
+    "tags": ["shell-and-tube", "effectiveness-NTU", "outlet temperature", "kerosene", "heat exchanger"]
+  },
+  {
+    "id": 19,
+    "example": "Example 3.6 (gas oil)",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 4254,
+    "topic": "Shell-and-Tube Heat Exchanger – Outlet Temperature",
+    "question": "Continuing Example 3.6, the total heat duty is q = 3.35×10⁶ Btu/h and C_oil = 37,500 Btu/h·°F. Gas oil enters at 110 °F. What is the outlet temperature of the gas oil stream in °F?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 199,
+      "unit": "°F",
+      "tolerance": 0.02,
+      "explanation": "ΔT_oil = 3.35×10⁶ / 37,500 = 89 °F; T_oil,out = 110+89 = 199 °F"
+    },
+    "difficulty": "medium",
+    "tags": ["shell-and-tube", "effectiveness-NTU", "outlet temperature", "gas oil", "heat exchanger"]
+  },
+  {
+    "id": 20,
+    "example": "Example 4.1 (heat load)",
+    "chapter": 4,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 4847,
+    "topic": "Double-Pipe Heat Exchanger – Energy Balance",
+    "question": "10,000 lb/h of benzene is to be heated from 60 °F to 120 °F (ΔT = 60 °F) in a double-pipe exchanger. The heat capacity of benzene is C_P = 0.42 Btu/lb·°F. Using q = ṁ·C_P·ΔT, what is the heat load q in Btu/h?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 252000,
+      "unit": "Btu/h",
+      "tolerance": 0.01,
+      "explanation": "q = 10,000 × 0.42 × 60 = 252,000 Btu/h"
+    },
+    "difficulty": "easy",
+    "tags": ["double-pipe", "energy balance", "benzene", "heat load"]
+  },
+  {
+    "id": 21,
+    "example": "Example 4.1 (aniline flow rate)",
+    "chapter": 4,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 4847,
+    "topic": "Double-Pipe Heat Exchanger – Energy Balance",
+    "question": "In Example 4.1, aniline is cooled from 150 °F to 100 °F (ΔT = 50 °F) with C_P = 0.52 Btu/lb·°F, providing 252,000 Btu/h. Using q = ṁ_A·C_P·ΔT, what is the required aniline mass flow rate in lb/h?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 9692,
+      "unit": "lb/h",
+      "tolerance": 0.01,
+      "explanation": "252,000 = ṁ_A × 0.52 × 50 → ṁ_A = 252,000 / 26 = 9692 lb/h"
+    },
+    "difficulty": "easy",
+    "tags": ["double-pipe", "energy balance", "aniline", "flow rate"]
+  },
+  {
+    "id": 22,
+    "example": "Example 9.3(a)",
+    "chapter": 9,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 14307,
+    "topic": "Boiling – Critical Heat Flux (Zuber Equation)",
+    "question": "Estimate the critical heat flux for nucleate boiling using the Zuber equation: q̂_c = 0.149·λ·ρ_V^0.5·[σ·g·g_c·(ρ_L − ρ_V)]^0.25. Data: heat of vaporisation λ = 272,000 J/kg, liquid density ρ_L = 567 kg/m³, vapour density ρ_V = 18.09 kg/m³, surface tension σ = 8.2×10⁻³ N/m, g = 9.81 m/s², g_c = 1.0 kg·m/N·s². Report the answer in W/m².",
+    "answerType": "numerical",
+    "answer": {
+      "value": 444000,
+      "unit": "W/m²",
+      "tolerance": 0.03,
+      "explanation": "q̂_c = 0.149 × 272,000 × (18.09)^0.5 × [8.2×10⁻³ × 9.81 × 1.0 × (567−18.09)]^0.25 ≈ 444,000 W/m²"
+    },
+    "difficulty": "hard",
+    "tags": ["boiling", "critical heat flux", "Zuber equation", "nucleate boiling"]
+  },
+  {
+    "id": 23,
+    "example": "Example 9.3(b)",
+    "chapter": 9,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 14307,
+    "topic": "Boiling – Critical Heat Flux (Cylinder Geometry)",
+    "question": "For the same boiling conditions as Example 9.3(a), estimate the critical heat flux for a horizontal cylinder (1-in. OD, R = 0.0127 m) using the Zuber-type equation for cylinders: q̂_c = 0.118·λ·ρ_V^0.5·[σ·g·g_c·(ρ_L−ρ_V)]^0.25 (K = 0.118 since R* > 1.17). Report the answer in W/m².",
+    "answerType": "numerical",
+    "answer": {
+      "value": 352000,
+      "unit": "W/m²",
+      "tolerance": 0.03,
+      "explanation": "R* = R·[g(ρ_L−ρ_V)/(g_c·σ)]^0.5 = 0.0127·[9.81×548.9/(8.2×10⁻³)]^0.5 >> 1.17, so K = 0.118; q̂_c = 0.118/0.149 × 444,000 ≈ 352,000 W/m²"
+    },
+    "difficulty": "hard",
+    "tags": ["boiling", "critical heat flux", "Zuber-type", "cylinder", "nucleate boiling"]
+  },
+  {
+    "id": 24,
+    "example": "Example 9.3(c)",
+    "chapter": 9,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 14307,
+    "topic": "Boiling – Critical Heat Flux (Mostinski Correlation)",
+    "question": "For the boiling conditions of Example 9.3, estimate the critical heat flux using the Mostinski correlation: q̂_c = 367·P_c·P_r^0.35·(1−P_r)^0.9, where P = 310.3 kPa, P_c = 2550 kPa, and P_r = P/P_c = 0.1217. Report the answer in W/m².",
+    "answerType": "numerical",
+    "answer": {
+      "value": 398000,
+      "unit": "W/m²",
+      "tolerance": 0.03,
+      "explanation": "q̂_c = 367 × 2550 × (0.1217)^0.35 × (1−0.1217)^0.9 ≈ 398,000 W/m²"
+    },
+    "difficulty": "hard",
+    "tags": ["boiling", "critical heat flux", "Mostinski", "nucleate boiling"]
+  },
+  {
+    "id": 25,
+    "example": "Example 9.4",
+    "chapter": 9,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 14354,
+    "topic": "Boiling – Critical Heat Flux for Tube Bundle",
+    "question": "A tube bundle consists of 520 1-in. OD tubes on 1.25-in. square pitch with bundle diameter D_b ≈ 34 in. The critical heat flux for a single tube (from Mostinski) is 398,000 W/m². The bundle geometry parameter ψ_b = D_b/(n_t·D_o) = 34/(520×1.0) = 0.0654 < 0.323, so the bundle correction factor φ_b = 3.1·ψ_b. What is the critical heat flux for the tube bundle in W/m²?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 81000,
+      "unit": "W/m²",
+      "tolerance": 0.04,
+      "explanation": "φ_b = 3.1 × 0.0654 ≈ 0.203; q̂_c,bundle = 398,000 × 0.203 ≈ 81,000 W/m²"
+    },
+    "difficulty": "hard",
+    "tags": ["boiling", "critical heat flux", "tube bundle", "bundle correction", "reboiler"]
+  },
+  {
+    "id": 26,
+    "example": "Example 10.1",
+    "chapter": 10,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 16225,
+    "topic": "Reboilers – Kettle Shell Diameter",
+    "question": "A kettle reboiler requires a dome segment area of 5.5 ft². The bundle diameter plus clearance is approximately 22.4 in., giving an effective liquid height of 22.4 + 4 = 26.4 in. = 2.2 ft. By iterating on shell diameter D_s so that the sector area SA = A·D_s² (from geometric tables) equals 5.5 ft², determine the required shell diameter in feet. (Hint: at D_s = 4.0 ft with h/D = 0.45, the segment area factor A = 0.34278.)",
+    "answerType": "numerical",
+    "answer": {
+      "value": 4.0,
+      "unit": "ft",
+      "tolerance": 0.02,
+      "explanation": "At D_s = 4.0 ft: effective liquid height = 0.55×4.0 = 2.2 ft ✓; h/D = 0.45; A = 0.34278; SA = 0.34278×16 = 5.48 ≈ 5.5 ft². Therefore D_s ≈ 4.0 ft."
+    },
+    "difficulty": "hard",
+    "tags": ["reboiler", "kettle", "shell diameter", "geometry", "segment area"]
+  },
+  {
+    "id": 27,
+    "example": "Example 1.5",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 546,
+    "topic": "Heat Conduction – Distributed Heat Generation",
+    "question": "A block insulated on all sides except the face at x = 0 (held at T₁ = 20°C) has exponentially-distributed internal heat generation q̇ = Γ e^(−γx) with Γ = 10 W/m³, γ = 0.1 m⁻¹, block depth B = 1.0 m, and thermal conductivity k = 0.5 W/m·K. At steady state, what is the maximum temperature in the block in °C?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 29.4,
+      "unit": "°C",
+      "tolerance": 0.02,
+      "explanation": "T_max occurs at the insulated boundary (x = B). T_max = 20 + (Γ/kγ²)(1 − e^(−γB)) − (ΓBe^(−γB))/(kγ) ≈ 29.4°C"
+    },
+    "difficulty": "medium",
+    "tags": ["conduction", "heat generation", "boundary condition", "temperature profile"]
+  },
+  {
+    "id": 28,
+    "example": "Example 1.10(a)",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1076,
+    "topic": "Unsteady-State Conduction – Semi-Infinite Solid",
+    "question": "A 5-cm-thick steel firewall panel (thermal diffusivity α = 0.97 × 10⁻⁵ m²/s) is initially at 25°C. At t = 0 its exterior surface is suddenly raised to 250°C. The Fourier number Fo = 0.0776 < 0.1 confirms the semi-infinite solid approximation. Using the error-function solution (T − T_s)/(T₀ − T_s) = erf(x / 2√(αt)), estimate the temperature at the center of the panel (x = 0.025 m) after 20 s.",
+    "answerType": "numerical",
+    "answer": {
+      "value": 70.7,
+      "unit": "°C",
+      "tolerance": 0.02,
+      "explanation": "(T − 250)/(25 − 250) = erf(0.025/(2√(0.97×10⁻⁵×20))) = erf(0.897) = 0.7969 → T ≈ 70.7°C"
+    },
+    "difficulty": "medium",
+    "tags": ["unsteady", "semi-infinite solid", "error function", "transient conduction"]
+  },
+  {
+    "id": 29,
+    "example": "Example 1.10(b)",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1076,
+    "topic": "Unsteady-State Conduction – Semi-Infinite Solid",
+    "question": "Using the same firewall problem as Example 1.10(a) (α = 0.97 × 10⁻⁵ m²/s, T_s = 250°C, T₀ = 25°C, t = 20 s), estimate the temperature at the interior surface of the panel (x = 0.05 m from the exposed face).",
+    "answerType": "numerical",
+    "answer": {
+      "value": 27.5,
+      "unit": "°C",
+      "tolerance": 0.02,
+      "explanation": "(T − 250)/(25 − 250) = erf(0.05/(2√(0.97×10⁻⁵×20))) = erf(1.795) = 0.9891 → T ≈ 27.5°C"
+    },
+    "difficulty": "medium",
+    "tags": ["unsteady", "semi-infinite solid", "error function", "transient conduction"]
+  },
+  {
+    "id": 30,
+    "example": "Example 1.11",
+    "chapter": 1,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 1171,
+    "topic": "Unsteady-State Conduction – Infinite Cylinder",
+    "question": "A 12-ounce beer can (modeled as an infinite cylinder of radius R = 1.25 in.) is initially at 80°F and placed in a refrigerator at 36°F. Approximating beer as water (k = 0.341 Btu/h·ft·°F, ρ = 62.4 lbm/ft³, c = 1.0 Btu/lbm·°F, α = 0.0055 ft²/h) and assuming the can surface instantly drops to 36°F, how many hours does it take for the average beer temperature to reach 40°F? Use Equation (1.41): t = (R²/5.78α) ln[0.692(T_s − T₀)/(T_s − T̄)].",
+    "answerType": "numerical",
+    "answer": {
+      "value": 0.66,
+      "unit": "h",
+      "tolerance": 0.05,
+      "explanation": "t = ((1.25/12)²/(5.78×0.0055)) × ln(0.692×44/4) = 0.00303/0.03190 × ln(7.612) ≈ 0.66 h"
+    },
+    "difficulty": "medium",
+    "tags": ["unsteady", "infinite cylinder", "Fourier number", "transient conduction", "beer cooling"]
+  },
+  {
+    "id": 31,
+    "example": "Example 2.5",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 2085,
+    "topic": "Convection – Turbulent Pipe Flow (Seider–Tate)",
+    "question": "Carbon dioxide at 300 K and 1 atm flows at 50 kg/h through a 5-cm ID pipe whose wall is maintained at 450 K. The CO₂ must be heated from 300 K to 400 K. Using the Seider–Tate correlation the average heat-transfer coefficient is h = 27.6 W/m²·K and the LMTD = 91.02 K. The heat load is q = 1250 W. What pipe length L in metres is required?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 3.17,
+      "unit": "m",
+      "tolerance": 0.03,
+      "explanation": "L = q/(π D h ΔT_lm) = 1250/(π×0.05×27.6×91.02) = 3.17 m"
+    },
+    "difficulty": "medium",
+    "tags": ["convection", "turbulent flow", "Seider-Tate", "pipe", "CO2"]
+  },
+  {
+    "id": 32,
+    "example": "Example 2.6",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 2160,
+    "topic": "Convection – Turbulent Pipe Flow with Iteration",
+    "question": "1000 lbm/h of oil (C_P = 0.5 Btu/lbm·°F, μ = 1.5 lbm/ft·h, k = 0.10 Btu/h·ft·°F) enters a 1-in. ID, 12-ft heated copper tube at 100°F. The inner wall is at 215°F. Using the Seider–Tate correlation (Re = 10,186, h = 102 Btu/h·ft²·°F) and iterating with the LMTD, what is the oil outlet temperature in °F?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 154,
+      "unit": "°F",
+      "tolerance": 0.02,
+      "explanation": "Second iteration: LMTD = 84°F; q = 102×π×(1/12)×12×84 = 26,917 Btu/h; T_out = 100 + 26,917/(1000×0.5) = 154°F"
+    },
+    "difficulty": "medium",
+    "tags": ["convection", "turbulent flow", "Seider-Tate", "pipe", "oil", "iteration"]
+  },
+  {
+    "id": 33,
+    "example": "Example 2.11",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 2589,
+    "topic": "Natural Convection – Vertical Cylinder",
+    "question": "A 12-ounce beer can (D = 2.5 in., L = 4.75 in.) at 80°F stands upright in still refrigerator air at 36°F. Using the Churchill–Chu correlation for a vertical plate (Nu_plate = 25) corrected for surface curvature (Nu_cylinder = 26.9) with air properties at film temperature 58°F (k = 0.0247 W/m·K, L = 0.1207 m), what is the natural-convection coefficient h in W/m²·K?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 5.5,
+      "unit": "W/m²·K",
+      "tolerance": 0.03,
+      "explanation": "h = Nu_cylinder × k / L = 26.9 × 0.0247 / 0.1207 ≈ 5.5 W/m²·K"
+    },
+    "difficulty": "medium",
+    "tags": ["natural convection", "vertical cylinder", "Churchill-Chu", "beer can"]
+  },
+  {
+    "id": 34,
+    "example": "Example 2.12",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 2647,
+    "topic": "Natural Convection – Horizontal Heated Disk",
+    "question": "A 2-ft diameter refractory disk heater sits at the bottom of a tank; its surface is at 160°F while the surrounding liquid is at 120°F (β ≈ 0.000125 °R⁻¹, ν = 0.023 ft²/h, k = 0.4 Btu/h·ft·°F, Pr = 4.8). The characteristic length L = D/4 = 0.5 ft gives Gr·Pr = 2.36×10⁹. Using Nu = 0.15(Gr·Pr)^(1/3) for the upper hot horizontal surface (h ≈ 160 Btu/h·ft²·°F), what power in kW must the heater supply?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 5.9,
+      "unit": "kW",
+      "tolerance": 0.03,
+      "explanation": "q = h A ΔT = 160×(π×4/4)×40 = 20,090 Btu/h; 20,090/3412 ≈ 5.9 kW"
+    },
+    "difficulty": "medium",
+    "tags": ["natural convection", "horizontal plate", "free convection", "heater power"]
+  },
+  {
+    "id": 35,
+    "example": "Example 2.13",
+    "chapter": 2,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 2773,
+    "topic": "Combined Radiation and Natural Convection from a Pipe",
+    "question": "A horizontal steam pipe (OD = 6.0 cm, surface T = 443 K, emissivity ε = 0.8) passes through a large room with walls at 298 K and air at 303 K. The natural-convection coefficient is h_conv = 7.47 W/m²·K (Nu = 14.59, Churchill–Chu for a horizontal cylinder). What is the total rate of heat loss per unit length of pipe in W/m?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 459,
+      "unit": "W/m",
+      "tolerance": 0.02,
+      "explanation": "q_rad = 0.8×5.67×10⁻⁸×0.1885×[(443)⁴−(298)⁴] = 262 W/m; q_conv = 7.47×0.1885×(443−303) = 197 W/m; total = 459 W/m"
+    },
+    "difficulty": "medium",
+    "tags": ["radiation", "natural convection", "combined heat transfer", "steam pipe"]
+  },
+  {
+    "id": 36,
+    "example": "Example 3.1(a)",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 3657,
+    "topic": "Double-Pipe Exchanger – Counter-Current Heat-Transfer Area",
+    "question": "A double-pipe exchanger cools a hot stream from 350°F to 250°F while heating a cold stream from 80°F to 120°F. Heat load = 3.5×10⁶ Btu/h. Using 2-in. Sch 40 carbon steel pipe (U_D = 88.65 Btu/h·ft²·°F accounting for wall resistance and fouling factors of 0.001 each side), what heat-transfer area in ft² is required for counter-current operation?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 199,
+      "unit": "ft²",
+      "tolerance": 0.02,
+      "explanation": "ΔT_lm(counter-current) = (230−170)/ln(230/170) = 198.5°F; A = 3.5×10⁶/(88.65×198.5) ≈ 199 ft²"
+    },
+    "difficulty": "medium",
+    "tags": ["double-pipe", "counter-current", "LMTD", "heat exchanger area", "overall coefficient"]
+  },
+  {
+    "id": 37,
+    "example": "Example 3.1(b)",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 3657,
+    "topic": "Double-Pipe Exchanger – Co-Current Heat-Transfer Area",
+    "question": "Using the same service as Example 3.1(a) (U_D = 88.65 Btu/h·ft²·°F, q = 3.5×10⁶ Btu/h, hot stream 350→250°F, cold stream 80→120°F), what heat-transfer area in ft² is required for co-current (parallel-flow) operation?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 206,
+      "unit": "ft²",
+      "tolerance": 0.02,
+      "explanation": "ΔT_lm(co-current) = (270−130)/ln(270/130) = 191.5°F; A = 3.5×10⁶/(88.65×191.5) ≈ 206 ft²"
+    },
+    "difficulty": "medium",
+    "tags": ["double-pipe", "co-current", "parallel flow", "LMTD", "heat exchanger area"]
+  },
+  {
+    "id": 38,
+    "example": "Example 3.2(a)",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 3741,
+    "topic": "Shell-and-Tube Exchanger – LMTD Correction Factor Suitability",
+    "question": "A fluid is heated from 100°F to 160°F by a hot fluid cooled from 230°F to 150°F. The dimensionless flow parameters are R = 0.75 and P = 0.615. Reading Figure 3.14 (or computing from the analytical formula), the LMTD correction factor for a 1-2 exchanger is F ≈ 0.72. Is a 1-2 exchanger suitable for this service?",
+    "answerType": "boolean",
+    "answer": {
+      "value": false,
+      "unit": null,
+      "tolerance": null,
+      "explanation": "F = 0.72 < 0.80 minimum acceptable threshold. A 1-2 exchanger is not suitable; a 2-4 exchanger (F ≈ 0.94) must be used instead."
+    },
+    "difficulty": "easy",
+    "tags": ["LMTD correction factor", "shell-and-tube", "1-2 exchanger", "suitability"]
+  },
+  {
+    "id": 39,
+    "example": "Example 3.2(b)",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 3741,
+    "topic": "Shell-and-Tube Exchanger – Corrected Mean Temperature Difference",
+    "question": "For the same service as Example 3.2 (hot fluid 230→150°F, cold fluid 100→160°F), a 2-4 exchanger with F = 0.94 is selected. The counter-current LMTD is (ΔT_ln)_cf = 59.6°F. What is the corrected mean temperature difference ΔT_m in °F?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 56,
+      "unit": "°F",
+      "tolerance": 0.02,
+      "explanation": "ΔT_m = F × (ΔT_ln)_cf = 0.94 × 59.6 = 56°F"
+    },
+    "difficulty": "easy",
+    "tags": ["LMTD correction factor", "shell-and-tube", "2-4 exchanger", "mean temperature difference"]
+  },
+  {
+    "id": 40,
+    "example": "Example 3.3",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 3793,
+    "topic": "Double-Pipe Exchanger – Number of Hairpins",
+    "question": "10,000 lb/h of benzene is heated from 60°F to 120°F by aniline cooled from 150°F to 100°F in 16-ft hairpins of 2-in. × 1.25-in. Sch 40 stainless steel pipe. The design gives U_D = 94 Btu/h·ft²·°F, heat load q = 252,000 Btu/h, and LMTD = 34.76°F. The external surface area per foot of the 1.25-in. inner pipe is 0.435 ft²/ft. How many 16-ft hairpins are required?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 6,
+      "unit": "hairpins",
+      "tolerance": 0.01,
+      "explanation": "A = 252,000/(94×34.76) = 77.1 ft²; pipe length L = 77.1/0.435 = 177.3 ft; hairpins = 177.3/32 = 5.54 → round up to 6"
+    },
+    "difficulty": "medium",
+    "tags": ["double-pipe", "hairpin", "benzene", "aniline", "exchanger design"]
+  },
+  {
+    "id": 41,
+    "example": "Example 3.4",
+    "chapter": 3,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 3937,
+    "topic": "Shell-and-Tube Exchanger – Preliminary Area Estimate",
+    "question": "30,000 lb/h of kerosene is cooled from 400°F to 250°F by 75,000 lb/h of gas oil entering at 110°F in a shell-and-tube exchanger. The heat load q = 2.7×10⁶ Btu/h, counter-current LMTD = 176°F, LMTD correction factor F = 0.93 (1-2 exchanger), and estimated overall coefficient U_D = 25 Btu/h·ft²·°F. What is the required heat-transfer area in ft²?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 660,
+      "unit": "ft²",
+      "tolerance": 0.03,
+      "explanation": "A = q/(U_D × F × ΔT_lm,cf) = 2.7×10⁶/(25×0.93×176) ≈ 660 ft²"
+    },
+    "difficulty": "medium",
+    "tags": ["shell-and-tube", "preliminary design", "kerosene", "gas oil", "area estimate"]
+  },
+  {
+    "id": 42,
+    "example": "Example 9.2(a)",
+    "chapter": 9,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 14117,
+    "topic": "Pool Boiling – Mixture Heat-Transfer Coefficient (Schlünder)",
+    "question": "Nucleate pool boiling occurs in a binary mixture of 54.5 mol% SF₆ (1) and 45.5 mol% CCl₂F₂ (2) at 23 bar with heat flux q̂ = 10⁴ W/m². Equilibrium vapor: y₁ = 0.711. The ideal mixture coefficient h_ideal = 8280 W/m²·K, mixture latent heat λ ≈ 10,300 J/mol, liquid molar density ρ_L = 10 kmol/m³, mass transfer coefficient β = 0.0002 m/s, and boiling point difference (T_sat,2 − T_sat,1) = 58 K. Using Schlünder's method, what is the nucleate boiling coefficient h_nb in W/m²·K?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 2036,
+      "unit": "W/m²·K",
+      "tolerance": 0.03,
+      "explanation": "h_nb = h_ideal{1 + (h_ideal/q̂)[1−exp(−q̂/(ρ_L λ β))]×58×(0.711−0.545)}⁻¹ = 8280×{...}⁻¹ ≈ 2036 W/m²·K (measured = 2096)"
+    },
+    "difficulty": "hard",
+    "tags": ["pool boiling", "mixture", "Schlünder", "nucleate boiling", "binary mixture"]
+  },
+  {
+    "id": 43,
+    "example": "Example 9.5(a)",
+    "chapter": 9,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 14589,
+    "topic": "Two-Phase Flow – Friction Pressure Drop (Lockhart-Martinelli)",
+    "question": "The return line from a thermosyphon reboiler is 10-in. Sch 40 pipe (ID = 0.835 ft) with total flow 300,000 lbm/h (20% vapor, x = 0.2). Single-phase liquid friction loss (ΔP_f/L)_L = 0.000766 psi/ft. The Lockhart-Martinelli parameter X_tt = 0.521 gives two-phase multiplier φ_L² = 1 + 20/X_tt + 1/X_tt² = 43.07. What is the two-phase friction pressure loss per unit length in psi/ft?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 0.033,
+      "unit": "psi/ft",
+      "tolerance": 0.05,
+      "explanation": "(ΔP_f/L)_tp = φ_L² × (ΔP_f/L)_L = 43.07 × 0.000766 = 0.033 psi/ft"
+    },
+    "difficulty": "hard",
+    "tags": ["two-phase flow", "pressure drop", "Lockhart-Martinelli", "thermosyphon", "reboiler"]
+  },
+  {
+    "id": 44,
+    "example": "Example 9.5(b)",
+    "chapter": 9,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 14589,
+    "topic": "Two-Phase Flow – Friction Pressure Drop (Chisholm)",
+    "question": "For the same thermosyphon return line as Example 9.5(a) (10-in. Sch 40 pipe, total flow 300,000 lbm/h, x = 0.2), the all-liquid pressure drop is (ΔP_f/L)_LO = 0.001136 psi/ft. The Chisholm parameter Y = 6.38 and the two-phase multiplier φ_LO² = 19.22. What is the two-phase friction pressure loss per unit length in psi/ft using the Chisholm correlation?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 0.022,
+      "unit": "psi/ft",
+      "tolerance": 0.05,
+      "explanation": "(ΔP_f/L)_tp = φ_LO² × (ΔP_f/L)_LO = 19.22 × 0.001136 ≈ 0.022 psi/ft"
+    },
+    "difficulty": "hard",
+    "tags": ["two-phase flow", "pressure drop", "Chisholm", "thermosyphon", "reboiler"]
+  },
+  {
+    "id": 45,
+    "example": "Example 9.7(a)",
+    "chapter": 9,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 15026,
+    "topic": "Convective Boiling – Chen's Method",
+    "question": "A fluid boils vertically upward in a 1-in. 14 BWG tube (ID = 2.12 cm) at mass flux G = 300 kg/m²·s. At a point where vapor quality x = 0.2 and P = 310.3 kPa, Chen's method gives: liquid-only coefficient h_L = 722 W/m²·K, enhancement factor F(X_tt) = 3.00, Forster-Zuber nucleate boiling coefficient h_nb = 5512 W/m²·K, and suppression factor S_CH = 0.2935. What is the convective boiling heat-transfer coefficient h_b in W/m²·K?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 3784,
+      "unit": "W/m²·K",
+      "tolerance": 0.02,
+      "explanation": "h_b = S_CH × h_nb + F(X_tt) × h_L = 0.2935×5512 + 3.00×722 = 1618 + 2166 = 3784 W/m²·K"
+    },
+    "difficulty": "hard",
+    "tags": ["convective boiling", "Chen method", "two-phase", "suppression factor", "enhancement factor"]
+  },
+  {
+    "id": 46,
+    "example": "Example 11.1(a)",
+    "chapter": 11,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 19681,
+    "topic": "Film Condensation – Vertical Tube Bundle (Nusselt)",
+    "question": "5000 lb/h of saturated n-propyl alcohol vapor at 207°F condenses inside 3769 vertical tubes (0.75-in. OD, 14 BWG, 12-ft long, D_i = 0.584 in.). Condensate properties: k_L = 0.095 Btu/h·ft·°F, ρ_L = 49 lbm/ft³, μ_L = 0.5 cp. The condensate loading is Γ = 8.677 lbm/ft·h per tube and Re = 28.70 (laminar). Using the Nusselt equation h = 1.47[k_L³ρ_L²g/(μ_L² Re)]^(1/3), what is the condensing-side coefficient in Btu/h·ft²·°F?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 402,
+      "unit": "Btu/h·ft²·°F",
+      "tolerance": 0.02,
+      "explanation": "h = 1.47×[(0.095)³×(49)²×4.17×10⁸ / ((0.5×2.419)²×28.70)]^(1/3) ≈ 402 Btu/h·ft²·°F"
+    },
+    "difficulty": "medium",
+    "tags": ["condensation", "Nusselt", "film condensation", "vertical tubes", "n-propyl alcohol"]
+  },
+  {
+    "id": 47,
+    "example": "Example 11.1(b)",
+    "chapter": 11,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 19681,
+    "topic": "Film Condensation – Horizontal Tube Bundle (Nusselt)",
+    "question": "The same n-propyl alcohol condensation (5000 lb/h on 3769 tubes, L = 12 ft) is now run with the bundle horizontal and condensation occurring outside the tubes. The modified condensate loading Γ* = W/(L n_t^(2/3)) = 1.720 lbm/ft·h. Using h = 1.52[k_L³ρ_L²g/(4μ_L Γ*)]^(1/3) with condensate properties as in part (a), what is the condensing-side coefficient in Btu/h·ft²·°F?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 713,
+      "unit": "Btu/h·ft²·°F",
+      "tolerance": 0.02,
+      "explanation": "h = 1.52×[(0.095)³×(49)²×4.17×10⁸/(4×(0.5×2.419)×1.720)]^(1/3) ≈ 713 Btu/h·ft²·°F"
+    },
+    "difficulty": "medium",
+    "tags": ["condensation", "Nusselt", "film condensation", "horizontal tubes", "n-propyl alcohol"]
+  },
+  {
+    "id": 48,
+    "example": "Example 12.1(a)",
+    "chapter": 12,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 23306,
+    "topic": "Air-Cooled Heat Exchanger – Heat Duty",
+    "question": "A liquid hydrocarbon stream at 250,000 lb/h is to be cooled from 250°F to 150°F in an air-cooled heat exchanger (C_P = 0.55 Btu/lbm·°F). What is the total heat duty q in Btu/h?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 13750000,
+      "unit": "Btu/h",
+      "tolerance": 0.01,
+      "explanation": "q = ṁ C_P ΔT = 250,000 × 0.55 × 100 = 13,750,000 Btu/h"
+    },
+    "difficulty": "easy",
+    "tags": ["air-cooled heat exchanger", "heat duty", "hydrocarbon", "energy balance"]
+  },
+  {
+    "id": 49,
+    "example": "Example 12.1(b)",
+    "chapter": 12,
+    "sourceFile": "Textbooks/process-heat-transfer-serth-lestina.md",
+    "sourceLine": 23306,
+    "topic": "Air-Cooled Heat Exchanger – Number of Tubes",
+    "question": "An air-cooled hydrocarbon cooler requires a total finned-tube area A = 45,105 ft² (based on U_D = 4.5 Btu/h·ft²·°F, F = 0.9, ΔT_lm,cf = 75.27°F). With 1-in. OD G-fin tubes in a 4-row bundle (A_Tot/L = 5.58 ft²/ft per tube) and a chosen tube length L = 36 ft, what is the required number of tubes n_t (rounded to the nearest multiple of 4)?",
+    "answerType": "numerical",
+    "answer": {
+      "value": 224,
+      "unit": "tubes",
+      "tolerance": 0.01,
+      "explanation": "n_t = A/((A_Tot/L)×L) = 45,105/(5.58×36) = 224.5 → 224 tubes (nearest multiple of 4)"
+    },
+    "difficulty": "medium",
+    "tags": ["air-cooled heat exchanger", "tube count", "preliminary design", "hydrocarbon cooler", "G-fin tubes"]
+  }
+]
